@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Teks Prosedur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D5BFF;
+            --primary-dark: #1E3FCC;
+            --secondary: #FF6B35;
+            --accent: #FFD23F;
+            --success: #06D6A0;
+            --bg: #F8F9FF;
+            --card: #FFFFFF;
+            --text: #1A1A2E;
+            --text-light: #6B7280;
+            --shadow: rgba(45, 91, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: floatPattern 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatPattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .student-form {
+            animation-delay: 0.2s;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(45, 91, 255, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            box-shadow: 0 4px 20px rgba(45, 91, 255, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(45, 91, 255, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #E85A2F 100%);
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .question-container {
+            animation-delay: 0.3s;
+        }
+
+        .question {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #F3F4F6;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(45, 91, 255, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .options {
+            margin-left: 52px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(45, 91, 255, 0.02);
+            transform: translateX(4px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(45, 91, 255, 0.05);
+        }
+
+        .submit-section {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .result-card {
+            animation-delay: 0.4s;
+            text-align: center;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .score-number {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .score-label {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        .grade-excellent {
+            background: var(--success);
+            color: white;
+        }
+
+        .grade-good {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .grade-fair {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .grade-poor {
+            background: #EF4444;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .admin-section {
+            margin-top: 60px;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            color: white;
+            padding: 24px 30px;
+            border-radius: 16px 16px 0 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .results-table {
+            background: white;
+            border-radius: 0 0 16px 16px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #F9FAFB;
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #F3F4F6;
+            color: var(--text-light);
+        }
+
+        tr:hover {
+            background: #F9FAFB;
+        }
+
+        .export-btn {
+            margin-top: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 24px;
+            }
+
+            .question-header {
+                flex-direction: column;
+            }
+
+            .options {
+                margin-left: 0;
+            }
+
+            .score-number {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Kuis Teks Prosedur</h1>
+            <p>Uji Pemahaman tentang Pengertian, Fungsi Sosial, Struktur Teks, dan Unsur Kebahasaan</p>
+        </div>
+
+        <!-- Form Input Nama Siswa -->
+        <div id="studentFormCard" class="card student-form">
+            <h2 style="margin-bottom: 24px; color: var(--text); font-size: 1.8rem;">Selamat Datang! 👋</h2>
+            <div class="form-group">
+                <label for="studentName">Nama Lengkap</label>
+                <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+            <button class="btn" onclick="startQuiz()">Mulai Kuis</button>
+        </div>
+
+        <!-- Quiz Questions -->
+        <div id="quizCard" class="card question-container hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            
+            <form id="quizForm">
+                <!-- Question 1 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="question-text">Apa yang dimaksud dengan teks prosedur?</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q1a" name="q1" value="A">
+                            <label for="q1a">Teks yang menjelaskan tentang suatu peristiwa</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1b" name="q1" value="B">
+                            <label for="q1b">Teks yang berisi langkah-langkah untuk melakukan sesuatu</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1c" name="q1" value="C">
+                            <label for="q1c">Teks yang menceritakan pengalaman pribadi</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q1d" name="q1" value="D">
+                            <label for="q1d">Teks yang menggambarkan suatu objek</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="question-text">Fungsi sosial dari teks prosedur adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q2a" name="q2" value="A">
+                            <label for="q2a">Menghibur pembaca dengan cerita menarik</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2b" name="q2" value="B">
+                            <label for="q2b">Memberikan informasi tentang suatu tempat</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2c" name="q2" value="C">
+                            <label for="q2c">Memberikan petunjuk cara melakukan atau membuat sesuatu</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q2d" name="q2" value="D">
+                            <label for="q2d">Menyampaikan pendapat tentang suatu isu</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="question-text">Struktur teks prosedur yang benar adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q3a" name="q3" value="A">
+                            <label for="q3a">Orientasi - Komplikasi - Resolusi</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3b" name="q3" value="B">
+                            <label for="q3b">Tujuan - Bahan/Alat - Langkah-langkah</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3c" name="q3" value="C">
+                            <label for="q3c">Pembukaan - Isi - Penutup</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q3d" name="q3" value="D">
+                            <label for="q3d">Pernyataan Umum - Deskripsi Bagian</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="question-text">Bagian yang berisi daftar bahan atau peralatan yang diperlukan dalam teks prosedur disebut...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q4a" name="q4" value="A">
+                            <label for="q4a">Tujuan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4b" name="q4" value="B">
+                            <label for="q4b">Langkah-langkah</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4c" name="q4" value="C">
+                            <label for="q4c">Bahan/Alat (Materials/Equipment)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q4d" name="q4" value="D">
+                            <label for="q4d">Kesimpulan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="question-text">Ciri kebahasaan yang paling dominan dalam teks prosedur adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q5a" name="q5" value="A">
+                            <label for="q5a">Menggunakan kata kerja mental</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5b" name="q5" value="B">
+                            <label for="q5b">Menggunakan kalimat imperatif (perintah)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5c" name="q5" value="C">
+                            <label for="q5c">Menggunakan kalimat tanya</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q5d" name="q5" value="D">
+                            <label for="q5d">Menggunakan kata sifat yang banyak</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <div class="question-text">Contoh kalimat imperatif dalam teks prosedur adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q6a" name="q6" value="A">
+                            <label for="q6a">Saya sedang memasak nasi goreng</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6b" name="q6" value="B">
+                            <label for="q6b">Apakah kamu sudah selesai?</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6c" name="q6" value="C">
+                            <label for="q6c">Potong bawang menjadi bagian kecil</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q6d" name="q6" value="D">
+                            <label for="q6d">Makanan ini sangat lezat</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <div class="question-text">Dalam teks prosedur, penggunaan kata penghubung temporal seperti "pertama", "kedua", "kemudian", "selanjutnya" berfungsi untuk...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q7a" name="q7" value="A">
+                            <label for="q7a">Menunjukkan sebab akibat</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7b" name="q7" value="B">
+                            <label for="q7b">Menunjukkan urutan waktu atau langkah</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7c" name="q7" value="C">
+                            <label for="q7c">Menunjukkan perbandingan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q7d" name="q7" value="D">
+                            <label for="q7d">Menunjukkan pertentangan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <div class="question-text">Jenis teks prosedur yang memberikan petunjuk cara menggunakan suatu alat adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q8a" name="q8" value="A">
+                            <label for="q8a">Resep masakan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8b" name="q8" value="B">
+                            <label for="q8b">Manual penggunaan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8c" name="q8" value="C">
+                            <label for="q8c">Tips kecantikan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q8d" name="q8" value="D">
+                            <label for="q8d">Panduan perjalanan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <div class="question-text">Kalimat "Campurkan tepung, gula, dan telur dalam wadah" menggunakan jenis kata kerja...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q9a" name="q9" value="A">
+                            <label for="q9a">Kata kerja mental</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9b" name="q9" value="B">
+                            <label for="q9b">Kata kerja tingkah laku</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9c" name="q9" value="C">
+                            <label for="q9c">Kata kerja material (tindakan)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q9d" name="q9" value="D">
+                            <label for="q9d">Kata kerja penghubung</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <div class="question-text">Tujuan dari bagian "Goal/Aim" dalam teks prosedur adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q10a" name="q10" value="A">
+                            <label for="q10a">Menjelaskan hasil akhir yang akan dicapai</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10b" name="q10" value="B">
+                            <label for="q10b">Menceritakan pengalaman penulis</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10c" name="q10" value="C">
+                            <label for="q10c">Memberikan kritik terhadap suatu hal</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q10d" name="q10" value="D">
+                            <label for="q10d">Mendeskripsikan bahan yang digunakan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">11</div>
+                        <div class="question-text">Yang termasuk contoh teks prosedur adalah...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q11a" name="q11" value="A">
+                            <label for="q11a">Berita koran</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11b" name="q11" value="B">
+                            <label for="q11b">Cerita rakyat</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11c" name="q11" value="C">
+                            <label for="q11c">Resep makanan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q11d" name="q11" value="D">
+                            <label for="q11d">Biografi tokoh</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">12</div>
+                        <div class="question-text">Dalam teks prosedur, penggunaan kalimat harus bersifat...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q12a" name="q12" value="A">
+                            <label for="q12a">Persuasif dan meyakinkan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12b" name="q12" value="B">
+                            <label for="q12b">Jelas, singkat, dan mudah dipahami</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12c" name="q12" value="C">
+                            <label for="q12c">Panjang dan detail</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q12d" name="q12" value="D">
+                            <label for="q12d">Penuh dengan kata-kata kiasan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">13</div>
+                        <div class="question-text">"First, prepare all ingredients. Second, heat the oil in a pan. Third, add the garlic and onion." Kata yang dicetak tebal merupakan contoh dari...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q13a" name="q13" value="A">
+                            <label for="q13a">Conjunction (kata penghubung)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13b" name="q13" value="B">
+                            <label for="q13b">Adverb of sequence (kata keterangan urutan)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13c" name="q13" value="C">
+                            <label for="q13c">Simple present tense</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q13d" name="q13" value="D">
+                            <label for="q13d">Imperative sentence</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">14</div>
+                        <div class="question-text">Teks prosedur biasanya menggunakan pola kalimat...</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q14a" name="q14" value="A">
+                            <label for="q14a">Simple past tense</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14b" name="q14" value="B">
+                            <label for="q14b">Simple present tense</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14c" name="q14" value="C">
+                            <label for="q14c">Present continuous tense</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q14d" name="q14" value="D">
+                            <label for="q14d">Past perfect tense</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="question">
+                    <div class="question-header">
+                        <div class="question-number">15</div>
+                        <div class="question-text">Manakah yang bukan merupakan ciri-ciri teks prosedur?</div>
+                    </div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" id="q15a" name="q15" value="A">
+                            <label for="q15a">Menggunakan kalimat perintah</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15b" name="q15" value="B">
+                            <label for="q15b">Disusun secara berurutan dan sistematis</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15c" name="q15" value="C">
+                            <label for="q15c">Menggunakan kata penghubung temporal</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" id="q15d" name="q15" value="D">
+                            <label for="q15d">Menggunakan banyak dialog</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="btn">Selesai & Lihat Hasil</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Card -->
+        <div id="resultCard" class="card result-card hidden">
+            <div class="score-display">
+                <div class="score-number" id="scoreNumber">0</div>
+                <div class="score-label">Nilai Anda</div>
+                <div class="grade-badge" id="gradeBadge">Excellent</div>
+            </div>
+            <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: var(--text);">Hasil telah disimpan!</h3>
+            <p style="color: var(--text-light); margin-bottom: 30px;">Terima kasih <strong id="studentNameResult"></strong> telah mengerjakan kuis ini.</p>
+            <button class="btn btn-secondary" onclick="location.reload()">Kerjakan Lagi</button>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="admin-section">
+            <div class="card" style="padding: 0; animation-delay: 0.5s;">
+                <div class="admin-header">
+                    📊 Dashboard Hasil Kuis Siswa
+                </div>
+                <div class="results-table">
+                    <div id="loadingResults" class="loading">Memuat hasil...</div>
+                    <table id="resultsTable" class="hidden">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Siswa</th>
+                                <th>Nilai</th>
+                                <th>Jawaban Benar</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="padding: 20px; text-align: center;">
+                    <button class="btn export-btn" onclick="exportResults()">📥 Export ke CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'B', q2: 'C', q3: 'B', q4: 'C', q5: 'B',
+            q6: 'C', q7: 'B', q8: 'B', q9: 'C', q10: 'A',
+            q11: 'C', q12: 'B', q13: 'B', q14: 'B', q15: 'D'
+        };
+
+        let studentName = '';
+
+        // Add option selection visual feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    const questionOptions = this.parentElement.querySelectorAll('.option');
+                    
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    radio.checked = true;
+                    updateProgress();
+                });
+            });
+
+            loadResults();
+        });
+
+        function updateProgress() {
+            const totalQuestions = 15;
+            let answered = 0;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                    answered++;
+                }
+            }
+            
+            const percentage = (answered / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+            
+            if (!studentName) {
+                alert('Silakan masukkan nama Anda terlebih dahulu!');
+                nameInput.focus();
+                return;
+            }
+
+            document.getElementById('studentFormCard').classList.add('hidden');
+            document.getElementById('quizCard').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('quizForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            let score = 0;
+            let answers = {};
+            
+            for (let q in correctAnswers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected) {
+                    answers[q] = selected.value;
+                    if (selected.value === correctAnswers[q]) {
+                        score++;
+                    }
+                }
+            }
+
+            const percentage = Math.round((score / 15) * 100);
+            
+            // Save result to storage
+            await saveResult({
+                name: studentName,
+                score: percentage,
+                correct: score,
+                total: 15,
+                timestamp: new Date().toISOString()
+            });
+
+            // Show result
+            document.getElementById('quizCard').classList.add('hidden');
+            document.getElementById('resultCard').classList.remove('hidden');
+            document.getElementById('scoreNumber').textContent = percentage;
+            document.getElementById('studentNameResult').textContent = studentName;
+            
+            const gradeBadge = document.getElementById('gradeBadge');
+            if (percentage >= 85) {
+                gradeBadge.textContent = 'Sangat Baik';
+                gradeBadge.className = 'grade-badge grade-excellent';
+            } else if (percentage >= 70) {
+                gradeBadge.textContent = 'Baik';
+                gradeBadge.className = 'grade-badge grade-good';
+            } else if (percentage >= 55) {
+                gradeBadge.textContent = 'Cukup';
+                gradeBadge.className = 'grade-badge grade-fair';
+            } else {
+                gradeBadge.textContent = 'Perlu Perbaikan';
+                gradeBadge.className = 'grade-badge grade-poor';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            loadResults();
+        });
+
+        async function saveResult(result) {
+            try {
+                const timestamp = Date.now();
+                const key = `quiz_result_${timestamp}`;
+                await window.storage.set(key, JSON.stringify(result), true);
+            } catch (error) {
+                console.error('Error saving result:', error);
+            }
+        }
+
+        async function loadResults() {
+            try {
+                const resultsList = await window.storage.list('quiz_result_', true);
+                
+                if (!resultsList || !resultsList.keys || resultsList.keys.length === 0) {
+                    document.getElementById('loadingResults').textContent = 'Belum ada hasil kuis.';
+                    return;
+                }
+
+                const results = [];
+                for (const key of resultsList.keys) {
+                    try {
+                        const data = await window.storage.get(key, true);
+                        if (data && data.value) {
+                            const result = JSON.parse(data.value);
+                            results.push(result);
+                        }
+                    } catch (err) {
+                        console.error('Error loading result:', err);
+                    }
+                }
+
+                // Sort by timestamp descending
+                results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                displayResults(results);
+            } catch (error) {
+                console.error('Error loading results:', error);
+                document.getElementById('loadingResults').textContent = 'Error memuat hasil.';
+            }
+        }
+
+        function displayResults(results) {
+            document.getElementById('loadingResults').classList.add('hidden');
+            document.getElementById('resultsTable').classList.remove('hidden');
+            
+            const tbody = document.getElementById('resultsBody');
+            tbody.innerHTML = '';
+
+            results.forEach((result, index) => {
+                const row = document.createElement('tr');
+                const date = new Date(result.timestamp);
+                const formattedDate = date.toLocaleString('id-ID', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><strong>${result.name}</strong></td>
+                    <td><strong style="color: ${result.score >= 70 ? 'var(--success)' : 'var(--secondary)'};">${result.score}</strong></td>
+                    <td>${result.correct}/${result.total}</td>
+                    <td>${formattedDate}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function exportResults() {
+            try {
+                const resultsList = await window.storage.list('quiz_result_', true);
+                
+                if (!resultsList || !resultsList.keys || resultsList.keys.length === 0) {
+                    alert('Tidak ada hasil untuk di-export');
+                    return;
+                }
+
+                const results = [];
+                for (const key of resultsList.keys) {
+                    try {
+                        const data = await window.storage.get(key, true);
+                        if (data && data.value) {
+                            results.push(JSON.parse(data.value));
+                        }
+                    } catch (err) {
+                        console.error('Error loading result:', err);
+                    }
+                }
+
+                results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                let csv = 'No,Nama Siswa,Nilai,Jawaban Benar,Total Soal,Waktu\n';
+                results.forEach((result, index) => {
+                    const date = new Date(result.timestamp).toLocaleString('id-ID');
+                    csv += `${index + 1},"${result.name}",${result.score},${result.correct},${result.total},"${date}"\n`;
+                });
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `hasil_kuis_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+            } catch (error) {
+                console.error('Error exporting results:', error);
+                alert('Gagal export hasil');
+            }
+        }
+    </script>
+</body>
+</html>
